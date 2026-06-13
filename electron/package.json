@@ -1,0 +1,54 @@
+{
+  "name": "folderforge",
+  "version": "1.0.0",
+  "description": "Visual Folder Structure Generator — Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.folderforge.desktop",
+    "productName": "FolderForge",
+    "copyright": "Copyright © 2026 FolderForge",
+    "directories": {
+      "output": "../dist-electron"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!*.log",
+          "!.git",
+          "!.gitignore"
+        ]
+      },
+      {
+        "from": "../client/dist",
+        "to": "client-dist"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "FolderForge-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "FolderForge.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,24 @@
+# Dependencies
+client/node_modules/
+server/node_modules/
+electron/node_modules/
+
+# Vite build output
+client/dist/
+
+# Electron build output
+dist-electron/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.user
